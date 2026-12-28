@@ -1,0 +1,27 @@
+# 依赖与构建产物
+node_modules/
+
+# 示例视频与海报（约 22MB，不进公开仓库；克隆后执行 npm run media 重新生成）
+public/media/
+dist/
+release/
+.tmp/
+
+# Android 构建中间产物与签名密钥（切勿提交私钥）
+android/assets/
+android/build/
+android/keystore/
+android/release/
+*.jks
+*.keystore
+
+# 工作区内部数据与发布标记
+.workbuddy/
+.workbuddy-ai/
+.wbapp_*.genie
+
+# 日志与系统文件
+*.log
+*.miora
+.DS_Store
+Thumbs.db
