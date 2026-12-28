@@ -1,5 +1,6 @@
 import seedJson from '../data/seed.json';
 import type { Course, SeedData, Stage, Subject } from '../types';
+import { libreTextsProvider } from './providers/libreTextsProvider';
 import { localDemoProvider } from './providers/localDemoProvider';
 import { mitOcwProvider } from './providers/mitOcwProvider';
 import { openStaxProvider } from './providers/openStaxProvider';
@@ -11,7 +12,7 @@ export const seed = seedJson as unknown as SeedData;
  * 可插拔内容源注册表。
  * 接入真实授权课程时，在这里追加一个 ContentProvider 实现并把 enabled 设为 true。
  */
-export const providers: ContentProvider[] = [localDemoProvider, openStaxProvider, mitOcwProvider];
+export const providers: ContentProvider[] = [localDemoProvider, openStaxProvider, mitOcwProvider, libreTextsProvider];
 
 export const enabledProviders = () => providers.filter((p) => p.enabled);
 

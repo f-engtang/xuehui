@@ -40,6 +40,30 @@ const licenseLines = [...licenseCounts.entries()]
     return `- **${short}**（${name}，${url}）：${count} 本`;
   });
 
+const LIBRETEXTS_CATALOG = path.join(ROOT, 'src', 'data', 'libretexts-catalog.json');
+const ltSnapshot = fs.existsSync(LIBRETEXTS_CATALOG) ? JSON.parse(fs.readFileSync(LIBRETEXTS_CATALOG, 'utf8')) : null;
+const ltBooks = ltSnapshot?.books || [];
+const ltLessons = ltBooks.reduce((n, c) => n + c.lessons.length, 0);
+const ltRows = ltBooks.map((c) => {
+  const s = c.source;
+  const authors = (s.authors || []).join('、') || 'Chemistry LibreTexts 贡献者';
+  const lic = `[${esc(s.licenseName || s.license)}](${s.licenseUrl})`;
+  return `| ${esc(s.title)} | ${esc(authors)} | ${lic} | ${s.sourceUrl} |`;
+});
+const ltSection = ltBooks.length ? `
+## Chemistry LibreTexts 开放教材
+
+以下 ${ltBooks.length} 本教材（共 ${ltLessons} 节阅读课时）来自 [Chemistry LibreTexts](https://chem.libretexts.org)，版权归 LibreTexts 及各原作者所有。学汇通过公开 MindTouch API **逐页核验 Creative Commons 许可标签**，仅收录明确 CC BY / CC BY-NC-SA 的页面，并按页面实际版本标注；不含 \`license:ck12\`、\`license:ccbysa\` 等其他许可的页面。
+学汇仅提取公开页面的文字正文（标题、段落、列表、提示框、代码块），**未翻译或改写英文原文**，不含视频、音频与图片；界面、学习工具与中文课程信息由学汇提供。
+学汇与 LibreTexts 无关联，也不代表其认可本应用。
+
+| 教材（LibreTexts 原名） | 署名 | 许可 | 原书页面 |
+| --- | --- | --- | --- |
+${ltRows.join('\n')}
+
+目录生成时间：${ltSnapshot.generatedAt}；生成脚本：\`scripts/fetch_libretexts.mjs\`（\`npm run courses:libretexts\`）。各节完整原文链接见 \`src/data/libretexts-catalog.json\`。
+` : '';
+
 const ocwSnapshot = fs.existsSync(OCW_CATALOG) ? JSON.parse(fs.readFileSync(OCW_CATALOG, 'utf8')) : null;
 const ocwCourses = ocwSnapshot?.books || [];
 const ocwLessons = ocwCourses.reduce((n, c) => n + c.lessons.length, 0);
@@ -85,6 +109,7 @@ ${rows.join('\n')}
 许可分布：
 ${licenseLines.join('\n')}
 ${ocwSection}
+${ltSection}
 ## 学汇自制内容
 
 学汇示例课程的文字、配音脚本、幻灯片、示例视频与图标由 FENGTANG 制作，采用 CC BY-NC-SA 4.0 许可。
@@ -96,4 +121,4 @@ ${ocwSection}
 `;
 
 fs.writeFileSync(OUT, md, 'utf8');
-console.log(`已写入 ${path.relative(ROOT, OUT)}：OpenStax ${books.length} 本 / ${lessonCount} 节 / ${exerciseCount} 练习；MIT OCW ${ocwCourses.length} 门 / ${ocwLessons} 节`);
+console.log(`已写入 ${path.relative(ROOT, OUT)}：OpenStax ${books.length} 本 / ${lessonCount} 节 / ${exerciseCount} 练习；MIT OCW ${ocwCourses.length} 门 / ${ocwLessons} 节；LibreTexts ${ltBooks.length} 本 / ${ltLessons} 节`);

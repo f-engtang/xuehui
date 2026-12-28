@@ -237,6 +237,24 @@
       "name": "工程技术",
       "glyph": "工",
       "color": "#466B8C"
+    },
+    {
+      "id": "arts",
+      "name": "艺术音乐",
+      "glyph": "艺",
+      "color": "#9B5DE5"
+    },
+    {
+      "id": "media",
+      "name": "媒体传播",
+      "glyph": "媒",
+      "color": "#F15BB5"
+    },
+    {
+      "id": "sports",
+      "name": "体育健康",
+      "glyph": "体",
+      "color": "#00BBF9"
     }
   ],
   "courses": [

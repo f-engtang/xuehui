@@ -68,12 +68,34 @@ CC BY 4.0 教材的部分按 CC BY 4.0 提供。
 对上述整理内容的再分发，须保留 NOTICE.md 中的完整署名、许可链接与改动说明。
 
 --------------------------------------------------------------------
-三、代码
+三、Chemistry LibreTexts 开放教材整理内容
+
+以下文件属于对 Chemistry LibreTexts 公开教材页面的结构化整理，随仓库分发：
+
+  - src/data/libretexts-catalog.json
+  - public/courses/libretexts-*.js
+  - NOTICE.md 中的 LibreTexts 署名清单
+
+教材原文版权归 Chemistry LibreTexts 及各原作者所有。学汇通过公开 MindTouch API
+逐页核验许可标签，仅收录明确标注 CC BY-NC-SA 3.0/4.0 或 CC BY 3.0/4.0 的页面；
+license:ck12、license:ccbysa 等其他许可页面一律排除。逐页许可与署名见
+NOTICE.md 及 src/data/libretexts-catalog.json 中每门课程的 source 字段。
+
+学汇的改动说明（CC 许可要求注明是否修改）：
+  - 仅从 chem.libretexts.org 公开页面提取标题、段落、列表、提示框与代码块，
+    去除导航、视频、音频、图片与页面控件；
+  - 英文正文未做翻译、改写或删节性概括；课程中文标题、简介与界面由学汇补充；
+  - 未使用 LibreTexts 标识暗示背书；学汇与 LibreTexts 无关联。
+
+对上述整理内容的再分发，须保留 NOTICE.md 中的完整署名、逐页许可链接与改动说明。
+
+--------------------------------------------------------------------
+四、代码
 
 源代码采用 MIT License，详见 LICENSE 文件。
 
 --------------------------------------------------------------------
-四、第三方依赖与素材
+五、第三方依赖与素材
 
 React、React DOM、lucide-react、Vite、Electron、electron-builder、Playwright
 等依赖遵循各自的开源许可。完整清单见 NOTICE.md 与 package-lock.json。

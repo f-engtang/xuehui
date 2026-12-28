@@ -32,8 +32,8 @@ const args = Object.fromEntries(
   }),
 );
 const ONLY = args.only ? String(args.only).split(',').map((s) => s.trim()) : null;
-const QUOTA = args.quota ? Number(args.quota) : 10;
-const MAX_PAGES = args['max-pages'] ? Number(args['max-pages']) : 6;
+const QUOTA = args.quota ? Number(args.quota) : 9999;
+const MAX_PAGES = args['max-pages'] ? Number(args['max-pages']) : 4;
 
 /** 系号 → 学段 / 年级 / 科目 / 中文分类名 */
 const DEPTS = {
@@ -57,8 +57,35 @@ const DEPTS = {
   '20': { subjectId: 'biology', stageId: 'university', gradeId: 'u3', label: '生物工程', quota: 6 },
   '21': { subjectId: 'history', stageId: 'university', gradeId: 'u1', label: '人文与历史', quota: 8 },
   '22': { subjectId: 'engineering', stageId: 'university', gradeId: 'u3', label: '核科学与工程', quota: 4 },
-  '24': { subjectId: 'philosophy', stageId: 'university', gradeId: 'u2', label: '语言与哲学', quota: 7 },
-  '25': { subjectId: 'history', stageId: 'university', gradeId: 'u2', label: '历史', quota: 7 },
+  '24': { subjectId: 'philosophy', stageId: 'university', gradeId: 'u2', label: '语言与哲学', quota: 9999 },
+  '25': { subjectId: 'history', stageId: 'university', gradeId: 'u2', label: '历史', quota: 9999 },
+  '14.126': { subjectId: 'economics', stageId: 'university', gradeId: 'u3', label: '博弈论', quota: 9999 },
+  '21a': { subjectId: 'sociology', stageId: 'university', gradeId: 'u2', label: '人类学', quota: 9999 },
+  '21g': { subjectId: 'english', stageId: 'university', gradeId: 'u2', label: '世界文学', quota: 9999 },
+  '21h': { subjectId: 'history', stageId: 'university', gradeId: 'u2', label: '历史与文化', quota: 9999 },
+  '21l': { subjectId: 'english', stageId: 'university', gradeId: 'u2', label: '文学与写作', quota: 9999 },
+  '21m': { subjectId: 'arts', stageId: 'university', gradeId: 'u2', label: '音乐与艺术', quota: 9999 },
+  '21w': { subjectId: 'english', stageId: 'university', gradeId: 'u2', label: '写作与修辞', quota: 9999 },
+  'cc': { subjectId: 'philosophy', stageId: 'university', gradeId: 'u2', label: '通识核心', quota: 9999 },
+  'cms': { subjectId: 'media', stageId: 'university', gradeId: 'u2', label: '媒体研究', quota: 9999 },
+  'ec': { subjectId: 'science', stageId: 'university', gradeId: 'u2', label: '教育与技术', quota: 9999 },
+  'es': { subjectId: 'engineering', stageId: 'university', gradeId: 'u2', label: '工程科学', quota: 9999 },
+  'esd': { subjectId: 'engineering', stageId: 'university', gradeId: 'u3', label: '工程系统', quota: 9999 },
+  'hst': { subjectId: 'health', stageId: 'university', gradeId: 'u3', label: '健康科学与技术', quota: 9999 },
+  'ids': { subjectId: 'engineering', stageId: 'university', gradeId: 'u3', label: '系统设计与优化', quota: 9999 },
+  'introduction': { subjectId: 'data', stageId: 'university', gradeId: 'u2', label: '数据工具入门', quota: 9999 },
+  'mas': { subjectId: 'office', stageId: 'skills', gradeId: 'sk2', label: '管理与领导力', quota: 9999 },
+  'pe': { subjectId: 'sports', stageId: 'university', gradeId: 'u1', label: '体育与身心健康', quota: 9999 },
+  'res': { subjectId: 'science', stageId: 'university', gradeId: 'u2', label: '研究与教学模块', quota: 9999 },
+  'res.ll': { subjectId: 'engineering', stageId: 'university', gradeId: 'u1', label: '工程导论', quota: 9999 },
+  'sp': { subjectId: 'politics', stageId: 'university', gradeId: 'u2', label: '政策研究', quota: 9999 },
+  'sts': { subjectId: 'history', stageId: 'university', gradeId: 'u2', label: '科技与社会', quota: 9999 },
+  'wgs': { subjectId: 'sociology', stageId: 'university', gradeId: 'u2', label: '性别研究', quota: 9999 },
+};
+// 全部系别放开配额（全量抓取）
+for (const key of Object.keys(DEPTS)) DEPTS[key].quota = QUOTA;
+const DEFAULT_META = {
+  subjectId: 'science', stageId: 'university', gradeId: 'u2', label: '综合课程',
 };
 
 async function fetchText(url, retries = 2) {
@@ -152,8 +179,7 @@ function pageScore(url) {
 async function fetchCourse(sitemapUrl) {
   const slug = sitemapUrl.split('/courses/')[1].split('/')[0];
   const dept = slug.split('-')[0];
-  const meta = DEPTS[dept];
-  if (!meta) return null;
+  const meta = DEPTS[dept] || DEFAULT_META;
   const home = `${OCW}/courses/${slug}/`;
   const [homeHtml, pageXml] = await Promise.all([fetchText(home), fetchText(sitemapUrl)]);
   const homeRoot = parseHtml(homeHtml);
@@ -236,38 +262,22 @@ async function main() {
   for (const url of all) {
     const slug = url.split('/courses/')[1].split('/')[0];
     const dept = slug.split('-')[0];
-    if (!DEPTS[dept]) continue;
     if (!byDept.has(dept)) byDept.set(dept, []);
     byDept.get(dept).push(url);
   }
   const picked = [];
   for (const [dept, urls] of byDept) {
-    if (ONLY && !ONLY.includes(dept)) continue;
-    // 优先较新学期的课程（slug 末尾含年份），同系内打散避免只取一个主题
+    if (ONLY && !ONLY.some((d) => dept === d || dept.startsWith(`${d}.`))) continue;
     const sorted = urls.slice().sort((a, b) => {
       const ya = Number((a.match(/(20\d\d)/) || [])[1] || 0);
       const yb = Number((b.match(/(20\d\d)/) || [])[1] || 0);
       return yb - ya || a.localeCompare(b);
     });
-    const quota = Math.min(QUOTA, DEPTS[dept].quota || QUOTA);
-    // 部分新课程只有 resources、没有 /pages/ 页面，逐个核对 sitemap 直到凑够配额
-    let got = 0;
-    for (const u of sorted) {
-      if (got >= quota) break;
-      try {
-        const xml = await fetchText(u, 1);
-        if (locs(xml).some((x) => x.includes(`/courses/${u.split('/courses/')[1].split('/')[0]}/pages/`) && x.endsWith('/'))) {
-          picked.push(u);
-          got += 1;
-        }
-      } catch {
-        // 跳过不可读的 sitemap
-      }
-    }
+    picked.push(...sorted.slice(0, QUOTA));
   }
   console.log(`选中 ${picked.length} 门 MIT OCW 课程（来自 ${byDept.size} 个系）`);
 
-  const results = await mapPool(picked, 6, async (url) => {
+  const results = await mapPool(picked, 12, async (url) => {
     try {
       const c = await fetchCourse(url);
       if (c) console.log(`[ok] ${c.id} · ${c.lessons.length} 节`);
