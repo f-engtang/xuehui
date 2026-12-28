@@ -41,7 +41,7 @@ const licenseLines = [...licenseCounts.entries()]
 
 const md = `# NOTICE · 第三方内容与署名
 
-学汇的代码以 MIT 许可开源；应用内的课程内容与开放教材整理内容按 \`LICENSE-CONTENT\`（CC BY-NC-SA 4.0）提供。
+学汇的代码以 MIT 许可开源；应用内的课程内容与开放教材整理内容按 \`CONTENT-LICENSE.md\`（CC BY-NC-SA 4.0）提供。
 本文件列出随仓库分发的第三方开放内容的来源、作者与许可，供署名与核对。
 
 ## OpenStax 开放教材

@@ -6,7 +6,7 @@
 
 - GitHub 仓库：<https://github.com/f-engtang/xuehui>
 - 作者：FENGTANG
-- 许可：代码 [MIT](LICENSE)；学汇自制内容与开放教材整理 [CC BY-NC-SA 4.0](LICENSE-CONTENT)；第三方内容署名见 [NOTICE.md](NOTICE.md)
+- 许可：代码 [MIT](LICENSE)；学汇自制内容与开放教材整理 [CC BY-NC-SA 4.0](CONTENT-LICENSE.md)；第三方内容署名见 [NOTICE.md](NOTICE.md)
 
 > **当前版本说明（v1.1.0）**
 > - **学汇自制示例课程**：20 门课 / 60 节视频微课（小学到成人技能），CC BY-NC-SA 4.0。
@@ -258,7 +258,7 @@ node scripts/e2e_web_live.cjs "https://<线上地址>/?sharecode=..."   # 线上
 | 范围 | 许可 | 版权 |
 | --- | --- | --- |
 | 源代码（`src/**/*.ts(x)`、`electron/`、`android/java/`、`scripts/`、构建配置） | [MIT](LICENSE) | © 2026 FENGTANG |
-| 学汇自制内容（示例课程文字、口播稿、图标、界面文案、生成的示例视频） | [CC BY-NC-SA 4.0](LICENSE-CONTENT) | © 2026 FENGTANG |
+| 学汇自制内容（示例课程文字、口播稿、图标、界面文案、生成的示例视频） | [CC BY-NC-SA 4.0](CONTENT-LICENSE.md) | © 2026 FENGTANG |
 | OpenStax 开放教材整理内容（`src/data/open-catalog.json`、`public/courses/open-*.js`） | 逐书保留原许可：50 本 CC BY-NC-SA 4.0，2 本 CC BY 4.0（*Physics*、*Statistics*） | 原文 © OpenStax 及作者；学汇仅做结构化提取，未改写原文 |
 | 第三方依赖 | 各自开源许可 | 见 `package-lock.json` 与 [NOTICE.md](NOTICE.md) |
 
