@@ -8,9 +8,11 @@
 - 作者：FENGTANG
 - 许可：代码 [MIT](LICENSE)；学汇自制内容与开放教材整理 [CC BY-NC-SA 4.0](CONTENT-LICENSE.md)；第三方内容署名见 [NOTICE.md](NOTICE.md)
 
-> **当前版本说明（v1.1.0）**
+> **当前版本说明（v1.2.0）**
 > - **学汇自制示例课程**：20 门课 / 60 节视频微课（小学到成人技能），CC BY-NC-SA 4.0。
-> - **OpenStax 开放教材**：52 本英文原版教材、5719 节站内精读课时、176 节随堂单选题，覆盖数学、物理、化学、生物、医学护理、编程、数据科学、经管商科、心理学、社会学、历史、哲学、政治法律、英语写作等 17 个科目（与自制课合计 72 门课程、5779 节课时）；50 本为 CC BY-NC-SA 4.0，2 本为 CC BY 4.0（*Physics*、*Statistics*），逐书署名与原文链接见应用内课程详情与 [NOTICE.md](NOTICE.md)。
+> - **OpenStax 开放教材**：84 本开放教材（英文原版 73 本 + 西班牙语版 11 本）、8884 节站内精读课时、267 节随堂单选题；80 本 CC BY-NC-SA 4.0，4 本 CC BY 4.0。
+> - **MIT OpenCourseWare 开放课程**：162 门 MIT 公开课、777 节站内精读课时，全部 CC BY-NC-SA 4.0，只收录公开课程页面的英文原文（不含视频与图片）。
+> - **合计 266 门课程、9721 节课时**，覆盖 20 个科目；逐课署名、许可与原课程链接见应用内课程详情与 [NOTICE.md](NOTICE.md)。
 > - **账号与数据**：支持本机多账号注册 / 登录 / 切换（密码加盐 PBKDF2 派生，学习数据按账号隔离），并支持导出 / 导入 JSON 备份。**跨设备云同步尚未上线**：托管云服务当前未开通，已预留 `SyncAdapter` 接口，开通后接入，不做假云同步。
 > - **应用内更新**：统一走 `updates/latest.json` 清单，下载后校验 SHA-256。
 
@@ -81,7 +83,8 @@ npm run preview      # 预览 dist/
 开放教材快照已经随仓库提交（`src/data/open-catalog.json` 与 `public/courses/open-*.js`），克隆后无需联网抓取即可直接构建。需要更新教材内容时再执行：
 
 ```bash
-npm run courses:fetch                              # 重新拉取全部 52 本
+npm run courses:fetch                              # 重新拉取全部 84 本 OpenStax 教材
+npm run courses:ocw                                # 重新拉取 MIT OpenCourseWare 课程
 npm run notice:generate                            # 按目录重新生成 NOTICE.md 署名清单
 node scripts/fetch_open_courses.mjs --only=python  # 只拉取指定教材（key 见 scripts/openstax-books.json）
 ```
@@ -196,7 +199,8 @@ export interface ContentProvider {
 | 内容源 | 类型 | 内容 | 许可 |
 | --- | --- | --- | --- |
 | 学汇示例课程 `xuehui-sample` | `bundled` | 20 门自制微课、60 节视频（随应用打包） | 学汇自制 · CC BY-NC-SA 4.0 |
-| OpenStax 开放教材 `openstax` | `licensed` | 52 本英文原版教材、5719 节阅读课时、176 节随堂单选题（正文按需加载） | 逐书保留原许可：50 本 CC BY-NC-SA 4.0；2 本 CC BY 4.0（*Physics*、*Statistics*） |
+| OpenStax 开放教材 `openstax` | `licensed` | 84 本教材（英文 73 + 西班牙语 11）、8884 节阅读课时、267 节随堂单选题（正文按需加载） | 逐书保留原许可：80 本 CC BY-NC-SA 4.0；4 本 CC BY 4.0 |
+| MIT OpenCourseWare `mit-ocw` | `licensed` | 162 门 MIT 公开课、777 节阅读课时（正文按科目按需加载） | 全部 CC BY-NC-SA 4.0 |
 
 ### 开放教材是怎么接入的
 
@@ -204,6 +208,7 @@ export interface ContentProvider {
 2. 解析每节 XHTML：提取标题、段落、列表、提示框（note）、例题（example）、代码块，将 MathML 线性化为可读文本，并从 `injected-exercise` 中抽取可自动判分的单选题；不下载、不镜像教材图片。
 3. 产物分两层：`src/data/open-catalog.json` 是目录（课程信息、课时标题 / 摘要 / 要点 / 时长 / 练习题、完整署名 `source`），进入主包；`public/courses/open-<key>.js` 是每本书的正文块，`openStaxProvider.ts` 在打开课程时用 `<script>` 按需加载（兼容网页、Electron 与 Android WebView 的 `file://`，网页托管时自动携带 `sharecode` 等查询参数）。
 4. 课程详情、阅读页脚与“来源与要点”标签页展示原书、作者、许可名称与链接、原书页面、小节原文链接与改动说明；`NOTICE.md` 同步列出全部教材署名。
+5. MIT OpenCourseWare 由 `scripts/fetch_mit_ocw.mjs` 从官方 `sitemap.xml` 筛选 22 个系、162 门以 CC BY-NC-SA 4.0 发布的课程，提取公开 `/pages/*` 页面的文字正文（大纲、讲义说明、阅读与作业清单），按科目合并为 `public/courses/ocw-<subjectId>.js`，与 OpenStax 共用 `readingCatalogProvider.ts` 的按需加载器；不含视频与图片。
 
 ### 接入其他平台时
 
@@ -243,12 +248,12 @@ node scripts/e2e_web_live.cjs "https://<线上地址>/?sharecode=..."   # 线上
 - Windows 更新链路测试在本机起一个 HTTP 更新源，分别验证 SHA-256 不一致时拦截并清理临时文件、校验通过后落盘到临时目录并尝试启动安装程序（用占位 exe 代替真实安装包，不会真正安装）。
 - 安卓桥接测试通过注入 `window.XueHuiAndroid` 模拟原生层，覆盖：平台识别、`checkUpdateAsync` 三种结果、`downloadAndInstall` 入参、下载 / 校验 / 安装事件链、移动端底部导航、开放教材阅读页与横向溢出检查。
 - 线上网页版冒烟测试验证线上页面可访问、首页课程加载、视频真实解码播放、同源更新清单可读取。
-- 安卓原生层（WebView 加载、视频全屏、返回键、FileProvider 拉起安装器）已通过编译与签名校验，**真机验证待完成**（需要连接开启 USB 调试的安卓手机）。
+- 安卓原生层（WebView 加载、视频全屏、返回键、FileProvider 拉起安装器）已在 vivo V1934A / Android 9 真机完成安装、引导、阅读、视频、账号、更新检查与覆盖升级验证。
 
 ## 十、已知限制
 
-1. 示例课程只覆盖部分年级（有课程的年级才会在列表中出现数字）；开放教材为英文原版，面向初中到大学及成人技能，未提供中文翻译。
-2. OpenStax 52 本教材中共有 176 节含可自动判分的随堂单选题；其余教材的课后习题为静态题，暂未纳入随堂练习。
+1. 示例课程只覆盖部分年级（有课程的年级才会在列表中出现数字）；开放教材与 MIT 公开课为英文/西班牙文原版，面向初中到大学及成人技能，未提供中文翻译。
+2. OpenStax 84 本教材中共有 267 节含可自动判分的随堂单选题；其余教材与 MIT 公开课的课后习题为静态内容，暂未纳入随堂练习。
 3. 仅支持本机多账号，跨设备云同步尚未开通（托管云服务未启用）；已预留 `SyncAdapter`，开通后可直接接入，当前换设备需通过 JSON 备份迁移。
 4. Windows 安装包与 APK 均为自签名，未做商业代码签名；APK 使用本地生成的签名密钥。
 5. 安卓端视频使用系统 WebView 内置解码器，H.264/AAC 在绝大多数设备可用，极老旧设备可能无法播放 720p。
@@ -259,9 +264,10 @@ node scripts/e2e_web_live.cjs "https://<线上地址>/?sharecode=..."   # 线上
 | --- | --- | --- |
 | 源代码（`src/**/*.ts(x)`、`electron/`、`android/java/`、`scripts/`、构建配置） | [MIT](LICENSE) | © 2026 FENGTANG |
 | 学汇自制内容（示例课程文字、口播稿、图标、界面文案、生成的示例视频） | [CC BY-NC-SA 4.0](CONTENT-LICENSE.md) | © 2026 FENGTANG |
-| OpenStax 开放教材整理内容（`src/data/open-catalog.json`、`public/courses/open-*.js`） | 逐书保留原许可：50 本 CC BY-NC-SA 4.0，2 本 CC BY 4.0（*Physics*、*Statistics*） | 原文 © OpenStax 及作者；学汇仅做结构化提取，未改写原文 |
+| OpenStax 开放教材整理内容（`src/data/open-catalog.json`、`public/courses/open-*.js`） | 逐书保留原许可：80 本 CC BY-NC-SA 4.0，4 本 CC BY 4.0 | 原文 © OpenStax 及作者；学汇仅做结构化提取，未改写原文 |
+| MIT OpenCourseWare 整理内容（`src/data/ocw-catalog.json`、`public/courses/ocw-*.js`） | CC BY-NC-SA 4.0 | 原文 © Massachusetts Institute of Technology；学汇仅做结构化提取，未改写英文原文 |
 | 第三方依赖 | 各自开源许可 | 见 `package-lock.json` 与 [NOTICE.md](NOTICE.md) |
 
 - 示例视频与海报（`public/media/`）与签名密钥（`android/keystore/`）不提交进公开仓库；前者用 `npm run media` 重新生成，后者首次构建自动生成。
-- 转载或再分发学汇自制内容须署名 **FENGTANG / 学汇 XueHui**、附许可链接、非商业使用并以相同方式共享；OpenStax 内容须同时保留 [NOTICE.md](NOTICE.md) 中的原书署名与改动说明。
+- 转载或再分发学汇自制内容须署名 **FENGTANG / 学汇 XueHui**、附许可链接、非商业使用并以相同方式共享；OpenStax 与 MIT OCW 内容须同时保留 [NOTICE.md](NOTICE.md) 中的逐课署名与改动说明。
 - 学汇与 OpenStax 无关联，也不代表其认可本应用；OpenStax 名称归 OpenStax 所有。

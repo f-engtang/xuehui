@@ -683,9 +683,17 @@ async function fetchBook(book) {
   const contentFile = `courses/open-${book.key}.js`;
   const contentMap = {};
   for (const l of cleanLessons) contentMap[l.id] = l.content;
-  const licenseName = detail.license_name || '';
-  const licenseVersion = detail.license_version || '';
-  const licenseUrl = detail.license_url || '';
+  let licenseName = detail.license_name || '';
+  let licenseVersion = detail.license_version || '';
+  let licenseUrl = detail.license_url || '';
+  let licenseText = stripTags(detail.license_text || '');
+  // 西班牙语译本的 CMS 未填 license_url，但其公开阅读页明确标注 CC BY-NC-SA 4.0
+  if (!licenseUrl && (/CC BY NC[-\s]?SA/i.test(detail.license_text || '') || /creativecommons\.org\/licenses\/by-nc-sa\/4\.0/i.test(pageHtml))) {
+    licenseName = 'Creative Commons Attribution-NonCommercial-ShareAlike License';
+    licenseVersion = '4.0';
+    licenseUrl = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
+    licenseText = licenseText || 'Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (per OpenStax reading page)';
+  }
   const license = licenseShort(licenseUrl, licenseName, licenseVersion);
   const authors = (detail.authors || []).map((a) => a?.value?.name).filter(Boolean);
   const intro = truncate(stripTags(detail.description), 280);
@@ -715,7 +723,7 @@ async function fetchBook(book) {
       license,
       licenseName: `${licenseName} ${licenseVersion}`.trim(),
       licenseUrl,
-      licenseText: stripTags(detail.license_text || ''),
+      licenseText,
       sourceUrl: `https://openstax.org/details/books/${slug}`,
       retrievedAt: new Date().toISOString().slice(0, 10),
       archive: `${archiveVersion}@${contentVersion}`,

@@ -422,7 +422,7 @@ function PlayerInner({ course, lesson, navigate }: PlayerProps) {
 
               <div className="reading-foot">
                 <span className="reading-foot-note">
-                  <ShieldCheck size={15} /> 正文来自 OpenStax{course.source ? `《${course.source.title}》` : ''}，{course.source?.license ?? course.license} 许可，英文原文未改写
+                  <ShieldCheck size={15} /> 正文来自 {course.source?.name ?? course.providerLabel}{course.source ? `《${course.source.title}》` : ''}，{course.source?.license ?? course.license} 许可，原文未改写
                 </span>
                 {readingDone ? (
                   <div className="reading-done">
@@ -671,9 +671,9 @@ function PlayerInner({ course, lesson, navigate }: PlayerProps) {
                       <span className="eyebrow">内容来源与署名</span>
                       <div className="source-card">
                         <strong>{course.source?.title ?? course.title}</strong>
-                        <p>作者：{course.source?.authors?.length ? course.source.authors.join('、') : 'OpenStax 编写团队'}</p>
+                        <p>作者：{course.source?.authors?.length ? course.source.authors.join('、') : '开放课程编写团队'}</p>
                         <p>许可：{course.source?.licenseName ?? course.license}</p>
-                        <p>来源：OpenStax 开放教材（{course.source?.name ?? 'OpenStax'}）</p>
+                        <p>来源：{course.providerLabel}（{course.source?.name ?? course.providerLabel}）</p>
                         <p>{course.source?.note}</p>
                         <div className="source-links">
                           <a href={course.source?.licenseUrl} target="_blank" rel="noopener noreferrer">
@@ -750,7 +750,7 @@ function PlayerInner({ course, lesson, navigate }: PlayerProps) {
             <div className="panel-source-head"><ListVideo size={18} /><strong>学习小提示</strong></div>
             <p>
               {isReading
-                ? '这是开放教材的精读课时：边读边记笔记，读完后标记完成。部分小节附带 OpenStax 随堂单选题，答错可以重新作答。'
+                ? '这是开放教材/公开课的精读课时：边读边记笔记，读完后标记完成。部分小节附带随堂单选题，答错可以重新作答。'
                 : '看完一讲再做随堂练习，答错会自动记录，下次进来可以直接订正。笔记和进度只保存在当前设备。'}
             </p>
             <button type="button" className="link-btn" onClick={() => navigate({ name: 'course', id: course.id })}>

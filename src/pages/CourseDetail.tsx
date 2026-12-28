@@ -155,17 +155,23 @@ export function CourseDetailPage({ id, navigate }: Props) {
               <div className="panel-source-head"><ShieldCheck size={18} /><strong>内容来源与署名</strong></div>
               <dl className="info-list attribution-list">
                 <div><dt>原书</dt><dd>{source.title}</dd></div>
-                <div><dt>作者</dt><dd>{source.authors.length ? source.authors.join('、') : 'OpenStax 编写团队'}</dd></div>
+                <div><dt>作者</dt><dd>{source.authors.length ? source.authors.join('、') : '开放课程编写团队'}</dd></div>
                 <div><dt>许可</dt><dd>{source.licenseName}</dd></div>
-                <div><dt>来源</dt><dd>{source.name} 开放教材</dd></div>
+                <div><dt>来源</dt><dd>{course.providerLabel}（{source.name}）</dd></div>
                 <div><dt>获取日期</dt><dd>{source.retrievedAt}</dd></div>
               </dl>
               <p>{source.note}</p>
               <div className="source-links">
                 <a href={source.licenseUrl} target="_blank" rel="noopener noreferrer">查看许可协议 <ExternalLink size={13} /></a>
-                <a href={source.sourceUrl} target="_blank" rel="noopener noreferrer">查看原书页面 <ExternalLink size={13} /></a>
+                <a href={source.sourceUrl} target="_blank" rel="noopener noreferrer">查看原文页面 <ExternalLink size={13} /></a>
               </div>
-              <p className="attribution-tip">OpenStax 是莱斯大学发起的非营利开放教材项目，学汇与 OpenStax 无关联，也不代表其认可本应用。</p>
+              <p className="attribution-tip">
+                {source.name === 'OpenStax'
+                  ? 'OpenStax 是莱斯大学发起的非营利开放教材项目，学汇与 OpenStax 无关联，也不代表其认可本应用。'
+                  : source.name === 'MIT OpenCourseWare'
+                    ? 'MIT OpenCourseWare 是麻省理工学院公开课项目，学汇与 MIT 无关联，也不代表其认可本应用。'
+                    : '学汇仅收录明确开放许可的内容并保留原始署名，与原发布方无关联。'}
+              </p>
               <button type="button" className="link-btn" onClick={() => navigate({ name: 'settings' })}>
                 了解可插拔内容源 <ChevronRight size={15} />
               </button>

@@ -67,7 +67,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
               <span><ShieldCheck size={19} /></span>
               <div>
                 <strong>内容源可插拔，合规接入</strong>
-                <small>内置学汇自制示例课与 OpenStax 开放教材；其他平台按适配器接入</small>
+                <small>内置学汇自制示例课、OpenStax 开放教材与 MIT OpenCourseWare；其他平台按适配器接入</small>
               </div>
             </li>
           </ul>

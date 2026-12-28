@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const CATALOG = path.join(ROOT, 'src', 'data', 'open-catalog.json');
+const OCW_CATALOG = path.join(ROOT, 'src', 'data', 'ocw-catalog.json');
 const OUT = path.join(ROOT, 'NOTICE.md');
 
 const snapshot = JSON.parse(fs.readFileSync(CATALOG, 'utf8'));
@@ -39,6 +40,30 @@ const licenseLines = [...licenseCounts.entries()]
     return `- **${short}**（${name}，${url}）：${count} 本`;
   });
 
+const ocwSnapshot = fs.existsSync(OCW_CATALOG) ? JSON.parse(fs.readFileSync(OCW_CATALOG, 'utf8')) : null;
+const ocwCourses = ocwSnapshot?.books || [];
+const ocwLessons = ocwCourses.reduce((n, c) => n + c.lessons.length, 0);
+const ocwRows = ocwCourses.map((c) => {
+  const s = c.source;
+  const authors = (s.authors || []).join('、') || 'Massachusetts Institute of Technology';
+  const lic = `[${esc(s.licenseName || s.license)}](${s.licenseUrl})`;
+  return `| ${esc(s.title)} | ${esc(authors)} | ${lic} | ${s.sourceUrl} |`;
+});
+
+const ocwSection = ocwCourses.length ? `
+## MIT OpenCourseWare 开放课程
+
+以下 ${ocwCourses.length} 门课程（共 ${ocwLessons} 节阅读课时）来自 [MIT OpenCourseWare](https://ocw.mit.edu)（麻省理工学院公开课项目），课程材料版权归 Massachusetts Institute of Technology 及其教师所有，按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 发布。
+学汇仅提取公开课程页面中的文字内容（标题、段落、列表、表格、代码块），**未翻译或改写英文原文**，不含视频、音频与图片；界面、学习工具与中文课程信息由学汇提供。
+学汇与 MIT 无关联，也不代表其认可本应用；MIT 与 MIT OpenCourseWare 名称归各自权利人所有。
+
+| 课程（MIT OCW 原名与编号） | 署名 | 许可 | 原课程页面 |
+| --- | --- | --- | --- |
+${ocwRows.join('\n')}
+
+目录生成时间：${ocwSnapshot.generatedAt}；生成脚本：\`scripts/fetch_mit_ocw.mjs\`（\`npm run courses:ocw\`）。各课完整原文链接见 \`src/data/ocw-catalog.json\`。
+` : '';
+
 const md = `# NOTICE · 第三方内容与署名
 
 学汇的代码以 MIT 许可开源；应用内的课程内容与开放教材整理内容按 \`CONTENT-LICENSE.md\`（CC BY-NC-SA 4.0）提供。
@@ -59,7 +84,7 @@ ${rows.join('\n')}
 
 许可分布：
 ${licenseLines.join('\n')}
-
+${ocwSection}
 ## 学汇自制内容
 
 学汇示例课程的文字、配音脚本、幻灯片、示例视频与图标由 FENGTANG 制作，采用 CC BY-NC-SA 4.0 许可。
@@ -71,4 +96,4 @@ ${licenseLines.join('\n')}
 `;
 
 fs.writeFileSync(OUT, md, 'utf8');
-console.log(`已写入 ${path.relative(ROOT, OUT)}：${books.length} 本教材、${lessonCount} 节课时、${exerciseCount} 节练习`);
+console.log(`已写入 ${path.relative(ROOT, OUT)}：OpenStax ${books.length} 本 / ${lessonCount} 节 / ${exerciseCount} 练习；MIT OCW ${ocwCourses.length} 门 / ${ocwLessons} 节`);

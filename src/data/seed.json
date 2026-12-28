@@ -231,6 +231,12 @@
       "name": "医学护理",
       "glyph": "医",
       "color": "#2E7D8B"
+    },
+    {
+      "id": "engineering",
+      "name": "工程技术",
+      "glyph": "工",
+      "color": "#466B8C"
     }
   ],
   "courses": [

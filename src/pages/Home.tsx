@@ -260,8 +260,8 @@ export function HomePage({ navigate }: Props) {
       <section className="source-banner">
         <div className="source-banner-icon"><BookOpenCheck size={24} /></div>
         <div>
-          <strong>当前内容源：学汇示例课程（20 门自制微课）+ OpenStax 开放教材（8 本英文原版）</strong>
-          <p>示例视频与开放教材正文都随应用打包，运行时不再访问境外站点，也不做整站镜像。其他平台课程需取得官方接口或授权后，通过内容适配器接入；未授权内容不抓取、不镜像。</p>
+          <strong>当前内容源：学汇示例课程（20 门自制微课）+ OpenStax 开放教材（84 本）+ MIT OpenCourseWare（162 门）</strong>
+          <p>示例视频、开放教材与公开课正文都随应用打包，运行时不再访问境外站点，也不做整站镜像。其他平台课程需取得官方接口或授权后，通过内容适配器接入；未授权内容不抓取、不镜像。</p>
         </div>
         <button type="button" className="btn btn-ghost-light" onClick={() => navigate({ name: 'settings' })}>
           查看内容源说明

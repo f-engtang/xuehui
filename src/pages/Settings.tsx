@@ -345,7 +345,7 @@ export function SettingsPage({ navigate }: { navigate: (route: Route) => void })
             </ul>
             <div className="provider-note">
               <ShieldCheck size={16} />
-              <p>关于「国内镜像」：示例视频与 OpenStax 开放教材正文全部随应用打包，运行时只加载应用内资源，不请求境外站点，所以不存在跨境卡顿。其他境外平台内容只有在获得授权并提供境内可用的分发方式后才接入，不做整站镜像。</p>
+              <p>关于「国内镜像」：示例视频、OpenStax 开放教材与 MIT OpenCourseWare 正文全部随应用打包，运行时只加载应用内资源，不请求境外站点，所以不存在跨境卡顿。其他境外平台内容只有在获得授权并提供境内可用的分发方式后才接入，不做整站镜像。</p>
             </div>
           </section>
 

@@ -30,7 +30,7 @@ Copyright (c) 2026 FENGTANG
   - NOTICE.md 中的署名清单
 
 教材原文版权归 OpenStax 及其作者所有，原文按各自的 Creative Commons 许可发布。
-当前收录 52 本：50 本为 CC BY-NC-SA 4.0，2 本为 CC BY 4.0（*Physics* 与 *Statistics*）。
+当前收录 84 本：80 本为 CC BY-NC-SA 4.0，4 本为 CC BY 4.0（含 *Physics* 与 *Statistics*）。
 逐书作者、许可名称、原书页面与归档版本见 NOTICE.md 与 src/data/open-catalog.json 中每门课程的 source 字段。
 
 学汇的改动说明（CC 许可要求注明是否修改）：
@@ -43,15 +43,37 @@ Copyright (c) 2026 FENGTANG
 
 对上述整理内容的再分发，须保留 NOTICE.md 中的完整署名、许可链接与改动说明；
 其中源自 CC BY-NC-SA 4.0 教材的部分继续按 CC BY-NC-SA 4.0 提供，源自
-CC BY 4.0 教材（*Physics*、*Statistics*）的部分按 CC BY 4.0 提供。
+CC BY 4.0 教材的部分按 CC BY 4.0 提供。
 
 --------------------------------------------------------------------
-二、代码
+二、MIT OpenCourseWare 开放课程整理内容
+
+以下文件属于对 MIT OpenCourseWare 公开课程页面的结构化整理，随仓库分发：
+
+  - src/data/ocw-catalog.json
+  - public/courses/ocw-*.js
+  - NOTICE.md 中的 MIT OCW 署名清单
+
+课程原文版权归 Massachusetts Institute of Technology 及其教师所有，
+按 Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+（CC BY-NC-SA 4.0）许可发布：https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+学汇的改动说明（CC 许可要求注明是否修改）：
+  - 仅从 ocw.mit.edu 公开课程页面提取标题、段落、列表、表格与代码块，
+    去除导航、视频、音频与图片；
+  - 英文正文未做翻译、改写或删节性概括；课程中文标题、简介与界面由学汇补充；
+  - 未使用 MIT 标识暗示背书；MIT 与 MIT OpenCourseWare 名称归各自权利人所有，
+    学汇与 MIT 无关联。
+
+对上述整理内容的再分发，须保留 NOTICE.md 中的完整署名、许可链接与改动说明。
+
+--------------------------------------------------------------------
+三、代码
 
 源代码采用 MIT License，详见 LICENSE 文件。
 
 --------------------------------------------------------------------
-三、第三方依赖与素材
+四、第三方依赖与素材
 
 React、React DOM、lucide-react、Vite、Electron、electron-builder、Playwright
 等依赖遵循各自的开源许可。完整清单见 NOTICE.md 与 package-lock.json。

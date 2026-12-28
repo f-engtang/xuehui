@@ -1,31 +1,31 @@
 {
-  "version": "1.1.0",
-  "notes": "学汇 v1.1.0：课程大幅扩充\n· OpenStax 开放教材从 8 本扩充到 52 本，5719 节站内精读课时、176 节随堂单选题\n· 新增数学、物理、化学、生物、医学护理、编程、数据、经管商科、心理学、社会学、历史、哲学、政治法律、英语写作等科目，合计 72 门课程、5779 节课时\n· 逐书保留原许可与署名（50 本 CC BY-NC-SA 4.0，2 本 CC BY 4.0），详见 NOTICE.md\n· 支持本机多账号与 JSON 备份；云同步待开通\n· 三端应用内一键更新（SHA-256 校验）；代码 MIT，学汇自制内容 CC BY-NC-SA 4.0",
-  "releaseDate": "2026-12-28T06:04:04.192Z",
-  "url": "https://github.com/f-engtang/xuehui/releases/download/v1.1.0/XueHui-Setup-1.1.0.exe",
-  "sha256": "8fccfd13957fabd4aa735c394a5d51bd80c111dea81242aea5df2de9c9718542",
-  "size": 119894572,
+  "version": "1.2.0",
+  "notes": "学汇 v1.2.0：全量开放课程扩充\n· OpenStax 开放教材 84 本（英文 73 + 西班牙语 11）、8884 节站内精读课时、267 节随堂单选题\n· MIT OpenCourseWare 开放课程 162 门、777 节站内精读课时（CC BY-NC-SA 4.0，不含视频与图片）\n· 合计 266 门课程、9721 节课时，覆盖 20 个科目；全部站内阅读、按需加载、不跳转外站\n· 逐课保留原许可与完整署名（NOTICE.md）；代码 MIT，学汇自制内容 CC BY-NC-SA 4.0\n· 支持本机多账号与 JSON 备份；云同步待开通\n· 三端应用内一键更新（SHA-256 校验）",
+  "releaseDate": "2026-12-28T06:52:17.616Z",
+  "url": "https://github.com/f-engtang/xuehui/releases/download/v1.2.0/XueHui-Setup-1.2.0.exe",
+  "sha256": "5cefd2c41f88de0bdebe01238fa7eb89b2980ed5257cf5a5e037a96fae4f98c9",
+  "size": 131876895,
   "platforms": {
     "windows": {
-      "version": "1.1.0",
-      "url": "https://github.com/f-engtang/xuehui/releases/download/v1.1.0/XueHui-Setup-1.1.0.exe",
-      "sha256": "8fccfd13957fabd4aa735c394a5d51bd80c111dea81242aea5df2de9c9718542",
-      "size": 119894572,
-      "notes": "学汇 v1.1.0：课程大幅扩充\n· OpenStax 开放教材从 8 本扩充到 52 本，5719 节站内精读课时、176 节随堂单选题\n· 新增数学、物理、化学、生物、医学护理、编程、数据、经管商科、心理学、社会学、历史、哲学、政治法律、英语写作等科目，合计 72 门课程、5779 节课时\n· 逐书保留原许可与署名（50 本 CC BY-NC-SA 4.0，2 本 CC BY 4.0），详见 NOTICE.md\n· 支持本机多账号与 JSON 备份；云同步待开通\n· 三端应用内一键更新（SHA-256 校验）；代码 MIT，学汇自制内容 CC BY-NC-SA 4.0",
-      "releaseDate": "2026-12-28T06:04:04.192Z"
+      "version": "1.2.0",
+      "url": "https://github.com/f-engtang/xuehui/releases/download/v1.2.0/XueHui-Setup-1.2.0.exe",
+      "sha256": "5cefd2c41f88de0bdebe01238fa7eb89b2980ed5257cf5a5e037a96fae4f98c9",
+      "size": 131876895,
+      "notes": "学汇 v1.2.0：全量开放课程扩充\n· OpenStax 开放教材 84 本（英文 73 + 西班牙语 11）、8884 节站内精读课时、267 节随堂单选题\n· MIT OpenCourseWare 开放课程 162 门、777 节站内精读课时（CC BY-NC-SA 4.0，不含视频与图片）\n· 合计 266 门课程、9721 节课时，覆盖 20 个科目；全部站内阅读、按需加载、不跳转外站\n· 逐课保留原许可与完整署名（NOTICE.md）；代码 MIT，学汇自制内容 CC BY-NC-SA 4.0\n· 支持本机多账号与 JSON 备份；云同步待开通\n· 三端应用内一键更新（SHA-256 校验）",
+      "releaseDate": "2026-12-28T06:52:17.616Z"
     },
     "android": {
-      "version": "1.1.0",
-      "url": "https://github.com/f-engtang/xuehui/releases/download/v1.1.0/XueHui-Android-1.1.0.apk",
-      "sha256": "0255715af27ad6d64dccf8314419f1b3faa562f755bcbc4b48a9df12b014cbe1",
-      "size": 45949037,
-      "notes": "学汇 v1.1.0：课程大幅扩充\n· OpenStax 开放教材从 8 本扩充到 52 本，5719 节站内精读课时、176 节随堂单选题\n· 新增数学、物理、化学、生物、医学护理、编程、数据、经管商科、心理学、社会学、历史、哲学、政治法律、英语写作等科目，合计 72 门课程、5779 节课时\n· 逐书保留原许可与署名（50 本 CC BY-NC-SA 4.0，2 本 CC BY 4.0），详见 NOTICE.md\n· 支持本机多账号与 JSON 备份；云同步待开通\n· 三端应用内一键更新（SHA-256 校验）；代码 MIT，学汇自制内容 CC BY-NC-SA 4.0",
-      "releaseDate": "2026-12-28T06:04:04.192Z"
+      "version": "1.2.0",
+      "url": "https://github.com/f-engtang/xuehui/releases/download/v1.2.0/XueHui-Android-1.2.0.apk",
+      "sha256": "d48e1c5dc5370b6981286be68c39025f58f5e6da00a56cea4ab7392004d6aae7",
+      "size": 61616101,
+      "notes": "学汇 v1.2.0：全量开放课程扩充\n· OpenStax 开放教材 84 本（英文 73 + 西班牙语 11）、8884 节站内精读课时、267 节随堂单选题\n· MIT OpenCourseWare 开放课程 162 门、777 节站内精读课时（CC BY-NC-SA 4.0，不含视频与图片）\n· 合计 266 门课程、9721 节课时，覆盖 20 个科目；全部站内阅读、按需加载、不跳转外站\n· 逐课保留原许可与完整署名（NOTICE.md）；代码 MIT，学汇自制内容 CC BY-NC-SA 4.0\n· 支持本机多账号与 JSON 备份；云同步待开通\n· 三端应用内一键更新（SHA-256 校验）",
+      "releaseDate": "2026-12-28T06:52:17.616Z"
     },
     "web": {
-      "version": "1.1.0",
+      "version": "1.2.0",
       "notes": "网页版刷新页面即可获取最新版本，学习记录保存在本机浏览器中。",
-      "releaseDate": "2026-12-28T06:04:04.192Z"
+      "releaseDate": "2026-12-28T06:52:17.616Z"
     }
   }
 }

@@ -518,5 +518,325 @@
     "level": "入门",
     "titleZh": "学术写作指南与手册",
     "tags": ["英文写作", "论文", "英文原版", "开放教材"]
+  },
+  {
+    "key": "additive-manufacturing",
+    "id": 873,
+    "subjectId": "engineering",
+    "stageId": "skills",
+    "gradeId": "sk2",
+    "level": "入门",
+    "titleZh": "增材制造基础",
+    "tags": ["3D 打印", "工程技术", "英文原版", "开放教材"]
+  },
+  {
+    "key": "college-algebra-coreq",
+    "id": 554,
+    "subjectId": "math",
+    "stageId": "senior",
+    "gradeId": "h1",
+    "level": "进阶",
+    "titleZh": "大学代数（配套辅导版）",
+    "tags": ["代数", "辅导", "英文原版", "开放教材"]
+  },
+  {
+    "key": "college-physics-2e",
+    "id": 603,
+    "subjectId": "physics",
+    "stageId": "university",
+    "gradeId": "u2",
+    "level": "进阶",
+    "titleZh": "大学物理（第 2 版）",
+    "tags": ["力学", "电磁学", "英文原版", "开放教材"]
+  },
+  {
+    "key": "college-physics-ap",
+    "id": 604,
+    "subjectId": "physics",
+    "stageId": "senior",
+    "gradeId": "h3",
+    "level": "进阶",
+    "titleZh": "大学物理 AP 课程（第 2 版）",
+    "tags": ["AP 物理", "高中物理", "英文原版", "开放教材"]
+  },
+  {
+    "key": "college-success-concise",
+    "id": 694,
+    "subjectId": "office",
+    "stageId": "skills",
+    "gradeId": "sk1",
+    "level": "入门",
+    "titleZh": "学业成功精要",
+    "tags": ["学习方法", "效率", "英文原版", "开放教材"]
+  },
+  {
+    "key": "contemporary-mathematics",
+    "id": 689,
+    "subjectId": "math",
+    "stageId": "senior",
+    "gradeId": "h3",
+    "level": "入门",
+    "titleZh": "当代数学",
+    "tags": ["数学通识", "逻辑", "英文原版", "开放教材"]
+  },
+  {
+    "key": "behavioral-neuroscience",
+    "id": 844,
+    "subjectId": "psychology",
+    "stageId": "university",
+    "gradeId": "u3",
+    "level": "进阶",
+    "titleZh": "行为神经科学导论",
+    "tags": ["神经科学", "心理学", "英文原版", "开放教材"]
+  },
+  {
+    "key": "intellectual-property",
+    "id": 489,
+    "subjectId": "politics",
+    "stageId": "skills",
+    "gradeId": "sk2",
+    "level": "入门",
+    "titleZh": "知识产权导论",
+    "tags": ["版权", "专利", "英文原版", "开放教材"]
+  },
+  {
+    "key": "political-science",
+    "id": 598,
+    "subjectId": "politics",
+    "stageId": "university",
+    "gradeId": "u1",
+    "level": "入门",
+    "titleZh": "政治学导论",
+    "tags": ["政治学", "国际关系", "英文原版", "开放教材"]
+  },
+  {
+    "key": "maternal-newborn-nursing",
+    "id": 813,
+    "subjectId": "health",
+    "stageId": "university",
+    "gradeId": "u3",
+    "level": "进阶",
+    "titleZh": "母婴护理",
+    "tags": ["产科护理", "护理", "英文原版", "开放教材"]
+  },
+  {
+    "key": "medical-surgical-nursing",
+    "id": 820,
+    "subjectId": "health",
+    "stageId": "university",
+    "gradeId": "u3",
+    "level": "进阶",
+    "titleZh": "内外科护理",
+    "tags": ["临床护理", "护理", "英文原版", "开放教材"]
+  },
+  {
+    "key": "microbiology",
+    "id": 83,
+    "subjectId": "biology",
+    "stageId": "university",
+    "gradeId": "u2",
+    "level": "进阶",
+    "titleZh": "微生物学",
+    "tags": ["微生物", "生物", "英文原版", "开放教材"]
+  },
+  {
+    "key": "nutrition-nurses",
+    "id": 771,
+    "subjectId": "health",
+    "stageId": "university",
+    "gradeId": "u2",
+    "level": "进阶",
+    "titleZh": "护士营养学",
+    "tags": ["营养", "护理", "英文原版", "开放教材"]
+  },
+  {
+    "key": "pharmacology",
+    "id": 770,
+    "subjectId": "health",
+    "stageId": "university",
+    "gradeId": "u3",
+    "level": "进阶",
+    "titleZh": "药理学",
+    "tags": ["药物", "护理", "英文原版", "开放教材"]
+  },
+  {
+    "key": "population-health",
+    "id": 772,
+    "subjectId": "health",
+    "stageId": "university",
+    "gradeId": "u3",
+    "level": "进阶",
+    "titleZh": "人群健康",
+    "tags": ["公共卫生", "护理", "英文原版", "开放教材"]
+  },
+  {
+    "key": "precalculus-2e",
+    "id": 551,
+    "subjectId": "math",
+    "stageId": "senior",
+    "gradeId": "h3",
+    "level": "进阶",
+    "titleZh": "预备微积分（第 2 版）",
+    "tags": ["三角函数", "函数", "英文原版", "开放教材"]
+  },
+  {
+    "key": "preparing-college-success",
+    "id": 720,
+    "subjectId": "office",
+    "stageId": "skills",
+    "gradeId": "sk1",
+    "level": "入门",
+    "titleZh": "大学准备指南",
+    "tags": ["升学", "学习方法", "英文原版", "开放教材"]
+  },
+  {
+    "key": "macroeconomics-3e",
+    "id": 622,
+    "subjectId": "economics",
+    "stageId": "university",
+    "gradeId": "u2",
+    "level": "进阶",
+    "titleZh": "宏观经济学原理（第 3 版）",
+    "tags": ["宏观经济学", "英文原版", "开放教材"]
+  },
+  {
+    "key": "microeconomics-3e",
+    "id": 621,
+    "subjectId": "economics",
+    "stageId": "university",
+    "gradeId": "u2",
+    "level": "进阶",
+    "titleZh": "微观经济学原理（第 3 版）",
+    "tags": ["微观经济学", "英文原版", "开放教材"]
+  },
+  {
+    "key": "psychiatric-nursing",
+    "id": 810,
+    "subjectId": "health",
+    "stageId": "university",
+    "gradeId": "u3",
+    "level": "进阶",
+    "titleZh": "精神卫生护理",
+    "tags": ["精神护理", "护理", "英文原版", "开放教材"]
+  },
+  {
+    "key": "biology-ap-2e",
+    "id": 1011,
+    "subjectId": "biology",
+    "stageId": "senior",
+    "gradeId": "h3",
+    "level": "进阶",
+    "titleZh": "AP 生物学（第 2 版）",
+    "tags": ["AP 生物", "高中生物", "英文原版", "开放教材"]
+  },
+  {
+    "key": "calculo-vol1-es",
+    "id": 578,
+    "subjectId": "math",
+    "stageId": "university",
+    "gradeId": "u1",
+    "level": "入门",
+    "titleZh": "微积分（第一卷 · 西班牙语版）",
+    "tags": ["西班牙语", "微积分", "开放教材"]
+  },
+  {
+    "key": "calculo-vol2-es",
+    "id": 579,
+    "subjectId": "math",
+    "stageId": "university",
+    "gradeId": "u2",
+    "level": "进阶",
+    "titleZh": "微积分（第二卷 · 西班牙语版）",
+    "tags": ["西班牙语", "微积分", "开放教材"]
+  },
+  {
+    "key": "calculo-vol3-es",
+    "id": 580,
+    "subjectId": "math",
+    "stageId": "university",
+    "gradeId": "u3",
+    "level": "进阶",
+    "titleZh": "微积分（第三卷 · 西班牙语版）",
+    "tags": ["西班牙语", "微积分", "开放教材"]
+  },
+  {
+    "key": "fisica-univ-1-es",
+    "id": 534,
+    "subjectId": "physics",
+    "stageId": "university",
+    "gradeId": "u1",
+    "level": "进阶",
+    "titleZh": "大学物理（第一卷 · 西班牙语版）",
+    "tags": ["西班牙语", "物理", "开放教材"]
+  },
+  {
+    "key": "fisica-univ-2-es",
+    "id": 547,
+    "subjectId": "physics",
+    "stageId": "university",
+    "gradeId": "u2",
+    "level": "进阶",
+    "titleZh": "大学物理（第二卷 · 西班牙语版）",
+    "tags": ["西班牙语", "物理", "开放教材"]
+  },
+  {
+    "key": "fisica-univ-3-es",
+    "id": 548,
+    "subjectId": "physics",
+    "stageId": "university",
+    "gradeId": "u3",
+    "level": "进阶",
+    "titleZh": "大学物理（第三卷 · 西班牙语版）",
+    "tags": ["西班牙语", "物理", "开放教材"]
+  },
+  {
+    "key": "intro-estadistica-es",
+    "id": 564,
+    "subjectId": "math",
+    "stageId": "university",
+    "gradeId": "u1",
+    "level": "入门",
+    "titleZh": "统计学导论（西班牙语版）",
+    "tags": ["西班牙语", "统计学", "开放教材"]
+  },
+  {
+    "key": "intro-estadistica-emp-es",
+    "id": 565,
+    "subjectId": "data",
+    "stageId": "university",
+    "gradeId": "u2",
+    "level": "进阶",
+    "titleZh": "商务统计学（西班牙语版）",
+    "tags": ["西班牙语", "商务统计", "开放教材"]
+  },
+  {
+    "key": "precalculo-es",
+    "id": 597,
+    "subjectId": "math",
+    "stageId": "senior",
+    "gradeId": "h3",
+    "level": "进阶",
+    "titleZh": "预备微积分（西班牙语版）",
+    "tags": ["西班牙语", "数学", "开放教材"]
+  },
+  {
+    "key": "quimica-2ed-es",
+    "id": 599,
+    "subjectId": "chemistry",
+    "stageId": "university",
+    "gradeId": "u1",
+    "level": "入门",
+    "titleZh": "化学（第 2 版 · 西班牙语版）",
+    "tags": ["西班牙语", "化学", "开放教材"]
+  },
+  {
+    "key": "quimica-atomos-es",
+    "id": 600,
+    "subjectId": "chemistry",
+    "stageId": "university",
+    "gradeId": "u2",
+    "level": "进阶",
+    "titleZh": "化学：原子优先（西班牙语版）",
+    "tags": ["西班牙语", "化学", "开放教材"]
   }
 ]

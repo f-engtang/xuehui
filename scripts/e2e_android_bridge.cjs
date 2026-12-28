@@ -139,7 +139,8 @@ async function main() {
   await page.waitForSelector('.update-card', { timeout: 10000 });
   const platformText = (await page.locator('.update-platform').innerText()).replace(/\s+/g, ' ');
   check('识别为 Android 安卓端', platformText.includes('Android 安卓端'), platformText);
-  check('显示当前版本 v1.0.0', (await page.locator('.update-version').innerText()).includes('v1.0.0'));
+  const pkgVersion = require('../package.json').version;
+  check(`显示当前版本 v${pkgVersion}`, (await page.locator('.update-version').innerText()).includes(`v${pkgVersion}`));
   await snap('mobile-settings.png');
 
   await page.click('[data-testid="check-update"]');
