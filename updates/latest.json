@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "notes": "学汇 v1.0.0 首个公开版本：\n· 20 门学汇自制示例微课（60 节离线视频）\n· 新增 OpenStax 开放教材 8 本、659 节英文原版精读课时（CC BY-NC-SA 4.0 / CC BY 4.0），站内阅读、随堂练习与来源署名\n· 三端可用：Windows 安装包、Android APK、网页版\n· 应用内一键更新：下载后校验 SHA-256，Windows 静默安装，Android 拉起系统安装器\n· 代码 MIT；学汇自制内容与开放教材整理 CC BY-NC-SA 4.0",
-  "releaseDate": "2026-12-28T04:23:14.943Z",
+  "releaseDate": "2026-12-28T05:00:44.665Z",
   "url": "https://github.com/f-engtang/xuehui/releases/download/v1.0.0/XueHui-Setup-1.0.0.exe",
   "sha256": "44b4981685c3e0f484714b1feca3156b6550334e903894394eea6adebc85ae30",
   "size": 103619706,
@@ -12,7 +12,7 @@
       "sha256": "44b4981685c3e0f484714b1feca3156b6550334e903894394eea6adebc85ae30",
       "size": 103619706,
       "notes": "学汇 v1.0.0 首个公开版本：\n· 20 门学汇自制示例微课（60 节离线视频）\n· 新增 OpenStax 开放教材 8 本、659 节英文原版精读课时（CC BY-NC-SA 4.0 / CC BY 4.0），站内阅读、随堂练习与来源署名\n· 三端可用：Windows 安装包、Android APK、网页版\n· 应用内一键更新：下载后校验 SHA-256，Windows 静默安装，Android 拉起系统安装器\n· 代码 MIT；学汇自制内容与开放教材整理 CC BY-NC-SA 4.0",
-      "releaseDate": "2026-12-28T04:23:14.943Z"
+      "releaseDate": "2026-12-28T05:00:44.665Z"
     },
     "android": {
       "version": "1.0.0",
@@ -20,12 +20,12 @@
       "sha256": "b0fc8600d35276e44402c84f2b49b291756b41550bb1f3ed3b1b49182ae70df6",
       "size": 24858974,
       "notes": "学汇 v1.0.0 首个公开版本：\n· 20 门学汇自制示例微课（60 节离线视频）\n· 新增 OpenStax 开放教材 8 本、659 节英文原版精读课时（CC BY-NC-SA 4.0 / CC BY 4.0），站内阅读、随堂练习与来源署名\n· 三端可用：Windows 安装包、Android APK、网页版\n· 应用内一键更新：下载后校验 SHA-256，Windows 静默安装，Android 拉起系统安装器\n· 代码 MIT；学汇自制内容与开放教材整理 CC BY-NC-SA 4.0",
-      "releaseDate": "2026-12-28T04:23:14.943Z"
+      "releaseDate": "2026-12-28T05:00:44.665Z"
     },
     "web": {
       "version": "1.0.0",
       "notes": "网页版刷新页面即可获取最新版本，学习记录保存在本机浏览器中。",
-      "releaseDate": "2026-12-28T04:23:14.943Z"
+      "releaseDate": "2026-12-28T05:00:44.665Z"
     }
   }
 }
