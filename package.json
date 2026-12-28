@@ -1,7 +1,7 @@
 {
   "name": "xuehui",
   "productName": "学汇",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "学汇：把想学的，一次找齐。覆盖小学到大学与成人技能的三端学习应用。",
   "author": "FENGTANG",
@@ -21,6 +21,7 @@
     "build:android": "bash scripts/build_android.sh",
     "release": "node scripts/release.mjs",
     "courses:fetch": "node scripts/fetch_open_courses.mjs",
+    "notice:generate": "node scripts/generate_notice.mjs",
     "media": "python scripts/generate_media.py"
   },
   "dependencies": {

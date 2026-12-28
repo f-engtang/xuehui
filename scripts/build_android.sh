@@ -117,7 +117,7 @@ fi
 [ -f "$ROOT/dist/update-config.json" ] || log "提示：dist 中缺少 update-config.json，应用将使用内置默认更新源"
 
 # ---------------------------------------------------------------- 2. 准备构建目录
-BUILD="$ROOT/.tmp/android-build"
+BUILD="${XUEHUI_ANDROID_BUILD_DIR:-$ROOT/.tmp/android-build}"
 rm -rf "$BUILD"
 mkdir -p "$BUILD/assets/www" "$BUILD/gen" "$BUILD/classes" "$BUILD/dex"
 cp -r "$ROOT/dist/." "$BUILD/assets/www/"

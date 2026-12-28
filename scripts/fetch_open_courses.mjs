@@ -38,88 +38,7 @@ const MAX_SECTIONS = args['max-sections'] ? Number(args['max-sections']) : 0;
  * 选书清单与学段 / 年级 / 科目映射。
  * 只选许可明确（CC BY 4.0 或 CC BY-NC-SA 4.0）、且已核对可用的 live 教材。
  */
-const BOOKS = [
-  {
-    key: 'python',
-    id: 775,
-    subjectId: 'programming',
-    stageId: 'university',
-    gradeId: 'u1',
-    level: '入门',
-    titleZh: 'Python 编程导论',
-    tags: ['Python', '编程入门', '英文原版', '开放教材'],
-  },
-  {
-    key: 'datascience',
-    id: 865,
-    subjectId: 'data',
-    stageId: 'university',
-    gradeId: 'u1',
-    level: '入门',
-    titleZh: '数据科学原理',
-    tags: ['数据科学', '数据分析', '英文原版', '开放教材'],
-  },
-  {
-    key: 'calculus',
-    id: 74,
-    subjectId: 'math',
-    stageId: 'university',
-    gradeId: 'u1',
-    level: '入门',
-    titleZh: '微积分（第一卷）',
-    tags: ['微积分', '高等数学', '英文原版', '开放教材'],
-  },
-  {
-    key: 'statistics',
-    id: 750,
-    subjectId: 'math',
-    stageId: 'university',
-    gradeId: 'u1',
-    level: '入门',
-    titleZh: '统计学导论',
-    tags: ['统计学', '概率', '英文原版', '开放教材'],
-  },
-  {
-    key: 'physics',
-    id: 415,
-    subjectId: 'physics',
-    stageId: 'senior',
-    gradeId: 'h2',
-    level: '入门',
-    titleZh: '物理学',
-    tags: ['高中物理', '力学', '英文原版', '开放教材'],
-  },
-  {
-    key: 'chemistry',
-    id: 298,
-    subjectId: 'chemistry',
-    stageId: 'university',
-    gradeId: 'u1',
-    level: '入门',
-    titleZh: '化学（第 2 版）',
-    tags: ['普通化学', '英文原版', '开放教材'],
-  },
-  {
-    key: 'economics',
-    id: 620,
-    subjectId: 'economics',
-    stageId: 'university',
-    gradeId: 'u1',
-    level: '入门',
-    titleZh: '经济学原理（第 3 版）',
-    tags: ['微观经济学', '宏观经济学', '英文原版', '开放教材'],
-  },
-  {
-    key: 'prealgebra',
-    id: 392,
-    subjectId: 'math',
-    stageId: 'junior',
-    gradeId: 'j2',
-    level: '入门',
-    titleZh: '预备代数（第 2 版）',
-    tags: ['代数基础', '初中数学', '英文原版', '开放教材'],
-  },
-];
+const BOOKS = JSON.parse(fs.readFileSync(path.join(__dirname, 'openstax-books.json'), 'utf8'));
 
 /* ------------------------------------------------------------------ */
 /* HTML 解析：轻量 DOM（无第三方依赖，只处理 OpenStax 的 XHTML 结构）      */
@@ -620,7 +539,11 @@ function parseSection(xhtml, fallbackTitle) {
       for (let i = loIdx + 1; i < content.length; i += 1) {
         if (content[i].type === 'heading') break;
         if (content[i].type === 'list') {
-          for (const item of content[i].items || []) keyPoints.push(truncate(item, 180));
+          for (const item of content[i].items || []) {
+            if (item && item.length > 2 && !/^(by the end of this section|after reading this section|in this section,? you will|this section (will|explains|introduces))/i.test(item)) {
+              keyPoints.push(truncate(item, 180));
+            }
+          }
           if (keyPoints.length) break;
         }
       }
@@ -823,10 +746,7 @@ async function fetchBook(book) {
 async function main() {
   const picked = BOOKS.filter((b) => !ONLY || ONLY.includes(b.key));
   if (!picked.length) throw new Error(`没有匹配的书：${ONLY?.join(',')}`);
-  const books = [];
-  for (const book of picked) {
-    books.push(await fetchBook(book));
-  }
+  const books = await mapPool(picked, 4, fetchBook);
   const snapshot = {
     generatedAt: new Date().toISOString(),
     source: 'OpenStax (https://openstax.org)',

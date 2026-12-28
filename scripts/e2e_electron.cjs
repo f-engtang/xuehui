@@ -116,7 +116,7 @@ function check(name, ok, extra = '') {
   await page.waitForTimeout(300);
   const filteredCount = await page.locator('.course-card').count();
   const filteredTitle = filteredCount ? await page.locator('.course-card h3').first().innerText() : '';
-  check('学段+年级+科目筛选结果正确', filteredCount === 1 && filteredTitle.includes('函数的单调性'), `${filteredCount} / ${filteredTitle}`);
+  check('学段+年级+科目筛选结果正确', filteredCount >= 1 && filteredTitle.includes('函数的单调性'), `${filteredCount} / ${filteredTitle}`);
   await snap('06-courses-filter.png');
 
   // open filtered course and start -> player

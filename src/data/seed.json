@@ -189,6 +189,48 @@
       "name": "职场办公",
       "glyph": "效",
       "color": "#BC6C25"
+    },
+    {
+      "id": "business",
+      "name": "经管商科",
+      "glyph": "商",
+      "color": "#8C5A2B"
+    },
+    {
+      "id": "history",
+      "name": "历史",
+      "glyph": "史",
+      "color": "#7A5C3E"
+    },
+    {
+      "id": "psychology",
+      "name": "心理学",
+      "glyph": "心",
+      "color": "#B5537A"
+    },
+    {
+      "id": "sociology",
+      "name": "社会学",
+      "glyph": "社",
+      "color": "#4E7A6B"
+    },
+    {
+      "id": "philosophy",
+      "name": "哲学",
+      "glyph": "哲",
+      "color": "#5C5491"
+    },
+    {
+      "id": "politics",
+      "name": "政治法律",
+      "glyph": "法",
+      "color": "#9A4B4B"
+    },
+    {
+      "id": "health",
+      "name": "医学护理",
+      "glyph": "医",
+      "color": "#2E7D8B"
     }
   ],
   "courses": [

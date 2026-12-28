@@ -22,5 +22,6 @@ android/release/
 
 # 日志与系统文件
 *.log
+*.miora
 .DS_Store
 Thumbs.db

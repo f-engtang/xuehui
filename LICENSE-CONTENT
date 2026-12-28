@@ -29,15 +29,9 @@ Copyright (c) 2026 FENGTANG
   - public/courses/open-*.js
   - NOTICE.md 中的署名清单
 
-教材原文版权归 OpenStax 及其作者所有，原文按各自的 Creative Commons 许可发布：
-  - Introduction to Python Programming：CC BY-NC-SA 4.0
-  - Principles of Data Science：CC BY-NC-SA 4.0
-  - Calculus Volume 1：CC BY-NC-SA 4.0
-  - Introductory Statistics 2e：CC BY-NC-SA 4.0
-  - Physics：CC BY 4.0
-  - Chemistry 2e：CC BY-NC-SA 4.0
-  - Principles of Economics 3e：CC BY-NC-SA 4.0
-  - Prealgebra 2e：CC BY-NC-SA 4.0
+教材原文版权归 OpenStax 及其作者所有，原文按各自的 Creative Commons 许可发布。
+当前收录 52 本：50 本为 CC BY-NC-SA 4.0，2 本为 CC BY 4.0（*Physics* 与 *Statistics*）。
+逐书作者、许可名称、原书页面与归档版本见 NOTICE.md 与 src/data/open-catalog.json 中每门课程的 source 字段。
 
 学汇的改动说明（CC 许可要求注明是否修改）：
   - 仅从 OpenStax 公开阅读页提取段落、列表、提示框、术语与随堂单选题，
@@ -49,7 +43,7 @@ Copyright (c) 2026 FENGTANG
 
 对上述整理内容的再分发，须保留 NOTICE.md 中的完整署名、许可链接与改动说明；
 其中源自 CC BY-NC-SA 4.0 教材的部分继续按 CC BY-NC-SA 4.0 提供，源自
-Physics（CC BY 4.0）的部分按 CC BY 4.0 提供。
+CC BY 4.0 教材（*Physics*、*Statistics*）的部分按 CC BY 4.0 提供。
 
 --------------------------------------------------------------------
 二、代码
