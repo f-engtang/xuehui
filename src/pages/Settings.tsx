@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { AlertTriangle, CheckCircle2, Database, Download, FileJson, GraduationCap, Info, Settings2, ShieldCheck, Trash2, Upload, UserRound } from 'lucide-react';
 import { findStageOfGrade, getGradeName, getStage, providers } from '../content';
 import { useStore } from '../store';
@@ -8,13 +8,59 @@ import { GradePickerModal } from '../components/GradePickerModal';
 import { UpdateCard } from '../components/UpdateCard';
 
 export function SettingsPage({ navigate }: { navigate: (route: Route) => void }) {
-  const { state, setNickname, setStageGrade, updateSettings, exportData, importData, resetAll } = useStore();
+  const {
+    state,
+    setNickname,
+    setStageGrade,
+    updateSettings,
+    exportData,
+    importData,
+    resetAll,
+    account,
+    accounts,
+    syncAdapters,
+    registerAccount,
+    loginAccount,
+    logoutAccount,
+  } = useStore();
   const [name, setName] = useState(state.nickname);
   const [nameSaved, setNameSaved] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [dataMsg, setDataMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [regNickname, setRegNickname] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authMsg, setAuthMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [showAccounts, setShowAccounts] = useState(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
+
+  const submitAuth = async (e: FormEvent) => {
+    e.preventDefault();
+    setAuthBusy(true);
+    setAuthMsg(null);
+    const res = authMode === 'login'
+      ? await loginAccount(username, password)
+      : await registerAccount(username, password, regNickname);
+    setAuthBusy(false);
+    if (res.ok) {
+      setAuthMsg({
+        ok: true,
+        text: authMode === 'login'
+          ? `已登录 ${res.account.nickname}，学习数据已切换`
+          : `账号 @${res.account.username} 已创建并登录`,
+      });
+      setUsername('');
+      setPassword('');
+      setRegNickname('');
+      setName(res.account.nickname);
+      setShowAccounts(false);
+    } else {
+      setAuthMsg({ ok: false, text: res.error });
+    }
+  };
 
   const stage = getStage(state.stageId) ?? findStageOfGrade(state.gradeId);
   const gradeName = getGradeName(state.gradeId);
@@ -60,7 +106,7 @@ export function SettingsPage({ navigate }: { navigate: (route: Route) => void })
         <div>
           <span className="eyebrow">设置与更新</span>
           <h1>把这台设备调成顺手的样子</h1>
-          <p>个人偏好、学习数据与应用更新都在这里管理。学习记录保存在本机，不会上传到服务器。</p>
+          <p>账号、同步、个人偏好、学习数据与应用更新都在这里管理。当前数据保存在本机，不会上传到服务器。</p>
         </div>
         <div className="page-head-badge">
           <Settings2 size={16} />
@@ -70,9 +116,78 @@ export function SettingsPage({ navigate }: { navigate: (route: Route) => void })
 
       <div className="settings-grid">
         <div className="settings-col">
-          <section className="panel settings-panel">
+          <section className="panel settings-panel" id="account-panel">
             <div className="settings-panel-head">
               <span className="settings-icon"><UserRound size={19} /></span>
+              <div>
+                <h2>账号与同步</h2>
+                <p>本机多账号隔离；跨设备云同步待托管服务开通后启用。</p>
+              </div>
+            </div>
+            {account ? (
+              <div className="account-card">
+                <span className="account-avatar">{account.nickname.slice(0, 1)}</span>
+                <div className="account-info">
+                  <strong>{account.nickname}</strong>
+                  <span>@{account.username} · 本机账号</span>
+                </div>
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => { logoutAccount(); setAuthMode('login'); setAuthMsg(null); }}>退出登录</button>
+              </div>
+            ) : (
+              <div className="auth-box">
+                <div className="segmented auth-tabs">
+                  <button type="button" className={authMode === 'login' ? 'is-active' : ''} onClick={() => { setAuthMode('login'); setAuthMsg(null); }}>登录</button>
+                  <button type="button" className={authMode === 'register' ? 'is-active' : ''} onClick={() => { setAuthMode('register'); setAuthMsg(null); }}>注册</button>
+                </div>
+                <form className="auth-form" onSubmit={submitAuth}>
+                  <label>账号<input value={username} onChange={(e) => setUsername(e.target.value)} placeholder="2–20 位字母、数字或汉字" autoComplete="username" maxLength={20} /></label>
+                  {authMode === 'register' && (
+                    <label>昵称<input value={regNickname} onChange={(e) => setRegNickname(e.target.value)} placeholder="默认与账号相同" maxLength={20} /></label>
+                  )}
+                  <label>密码<input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="6–32 个字符" autoComplete={authMode === 'login' ? 'current-password' : 'new-password'} maxLength={32} /></label>
+                  <button type="submit" className="btn btn-primary btn-sm" disabled={authBusy || !username.trim() || password.length < 6}>
+                    {authBusy ? '处理中…' : authMode === 'login' ? '登录' : '注册并登录'}
+                  </button>
+                </form>
+                <p className="auth-hint">不登录也能使用：访客数据保存在本机；登录后可在本机建立多个独立账号，进度与笔记互不覆盖。</p>
+                {accounts.length > 0 && (
+                  <div className="account-list">
+                    <button type="button" className="link-btn" onClick={() => setShowAccounts((v) => !v)}>
+                      本机已有 {accounts.length} 个账号 {showAccounts ? '（收起）' : '（查看）'}
+                    </button>
+                    {showAccounts && (
+                      <ul>
+                        {accounts.map((a) => <li key={a.id}>@{a.username} · {a.nickname}</li>)}
+                      </ul>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+            {authMsg && (
+              <div className={`inline-msg ${authMsg.ok ? 'ok' : 'bad'}`}>
+                {authMsg.ok ? <CheckCircle2 size={16} /> : <AlertTriangle size={16} />} {authMsg.text}
+              </div>
+            )}
+            <div className="sync-status">
+              <div className="sync-status-head"><ShieldCheck size={16} /><strong>同步适配器</strong></div>
+              <ul className="sync-list">
+                {syncAdapters.map((ad) => (
+                  <li key={ad.id}>
+                    <span className={`provider-dot ${ad.available ? 'on' : ''}`} />
+                    <div>
+                      <strong>{ad.label} <em>{ad.available ? '已启用' : '待开通'}</em></strong>
+                      <p>{ad.summary}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section className="panel settings-panel">
+            <div className="settings-panel-head">
+              <span className="settings-icon"><GraduationCap size={19} /></span>
               <div>
                 <h2>个人资料</h2>
                 <p>昵称和当前年级会显示在首页与导航栏。</p>
@@ -246,7 +361,7 @@ export function SettingsPage({ navigate }: { navigate: (route: Route) => void })
               <div><dt>当前版本</dt><dd>v{APP_VERSION}</dd></div>
               <div><dt>运行平台</dt><dd>{platformLabel(platform)}</dd></div>
               <div><dt>覆盖学段</dt><dd>小学、初中、高中、大学、成人技能</dd></div>
-              <div><dt>数据存储</dt><dd>本机存储，无账号、无云端同步</dd></div>
+              <div><dt>数据存储</dt><dd>本机存储（按账号隔离），云同步待开通</dd></div>
               <div><dt>开源协议</dt><dd>MIT（代码）；学汇自制内容与开放教材整理 CC BY-NC-SA 4.0，第三方开放内容保留原许可</dd></div>
             </dl>
             <button type="button" className="link-btn" onClick={() => navigate({ name: 'home' })}>

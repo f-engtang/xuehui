@@ -1,6 +1,19 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { Lesson, UserSettings, UserState } from './types';
 import { dateKey } from './lib/format';
+import {
+  authenticate,
+  createAccount,
+  getAccountById,
+  getSessionAccountId,
+  listPublicAccounts,
+  loadAccountState,
+  saveAccountState,
+  setSessionAccountId,
+  type AuthResult,
+  type PublicAccount,
+} from './lib/account';
+import { syncAdapters, type SyncAdapter } from './lib/sync';
 import { progressKey } from './lib/progress';
 
 const STORAGE_KEY = 'xuehui.state.v1';
@@ -83,6 +96,12 @@ interface StoreValue {
   submitExercise: (courseId: string, lessonId: string, selected: number, correct: boolean) => void;
   updateSettings: (patch: Partial<UserSettings>) => void;
   resetAll: () => void;
+  account: PublicAccount | null;
+  accounts: PublicAccount[];
+  syncAdapters: SyncAdapter[];
+  registerAccount: (username: string, password: string, nickname?: string) => Promise<AuthResult>;
+  loginAccount: (username: string, password: string) => Promise<AuthResult>;
+  logoutAccount: () => void;
   exportData: () => string;
   importData: (json: string) => { ok: boolean; error?: string };
 }
@@ -90,15 +109,72 @@ interface StoreValue {
 const StoreContext = createContext<StoreValue | null>(null);
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<UserState>(() => loadState());
+  const [sessionId, setSessionId] = useState<string | null>(() => getSessionAccountId());
+  const [account, setAccount] = useState<PublicAccount | null>(() => getAccountById(getSessionAccountId()));
+  const [accounts, setAccounts] = useState<PublicAccount[]>(() => listPublicAccounts());
+  const [state, setState] = useState<UserState>(() => {
+    const sid = getSessionAccountId();
+    const stored = loadAccountState(sid);
+    if (stored) return sanitizeState(stored);
+    return sid ? createDefaultState() : loadState();
+  });
   const first = useRef(true);
 
   useEffect(() => {
     if (first.current) {
       first.current = false;
     }
-    saveState(state);
-  }, [state]);
+    saveAccountState(sessionId, state);
+  }, [state, sessionId]);
+
+  const registerAccount = useCallback(
+    async (username: string, password: string, nickname?: string): Promise<AuthResult> => {
+      const res = await createAccount(username, password, nickname ?? state.nickname);
+      if (!res.ok) return res;
+      saveAccountState(sessionId, state);
+      // 首个账号注册时继承当前访客数据；之后新建的账号从空白开始，确保多账号隔离
+      const next: UserState = accounts.length === 0
+        ? { ...state, nickname: res.account.nickname }
+        : { ...createDefaultState(), onboarded: true, nickname: res.account.nickname };
+      saveAccountState(res.account.id, next);
+      setSessionId(res.account.id);
+      setAccount(res.account);
+      setAccounts(listPublicAccounts());
+      setState(next);
+      return res;
+    },
+    [state, sessionId, accounts.length],
+  );
+
+  const loginAccount = useCallback(
+    async (username: string, password: string): Promise<AuthResult> => {
+      const res = await authenticate(username, password);
+      if (!res.ok) return res;
+      saveAccountState(sessionId, state);
+      const loaded = loadAccountState(res.account.id);
+      const next = loaded
+        ? sanitizeState(loaded)
+        : { ...createDefaultState(), onboarded: true, nickname: res.account.nickname };
+      saveAccountState(res.account.id, next);
+      setSessionId(res.account.id);
+      setAccount(res.account);
+      setAccounts(listPublicAccounts());
+      setState(next);
+      return res;
+    },
+    [state, sessionId],
+  );
+
+  const logoutAccount = useCallback(() => {
+    saveAccountState(sessionId, state);
+    setSessionAccountId(null);
+    const guest = loadAccountState(null);
+    const next = sanitizeState(guest ?? { ...createDefaultState(), onboarded: true });
+    saveAccountState(null, next);
+    setSessionId(null);
+    setAccount(null);
+    setState(next);
+  }, [state, sessionId]);
 
   const completeOnboarding = useCallback((stageId: string, gradeId: string, nickname?: string) => {
     setState((s) => ({
@@ -200,7 +276,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const resetAll = useCallback(() => {
     const fresh = createDefaultState();
     setState(fresh);
-    saveState(fresh);
+    saveAccountState(sessionId, fresh);
   }, []);
 
   const exportData = useCallback(() => {
@@ -216,12 +292,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       }
       const next = sanitizeState({ ...candidate, onboarded: true });
       setState(next);
-      saveState(next);
+      saveAccountState(sessionId, next);
       return { ok: true };
     } catch {
       return { ok: false, error: '无法解析该文件，请选择由学汇导出的 JSON 备份。' };
     }
-  }, []);
+  }, [sessionId]);
 
   const value = useMemo<StoreValue>(
     () => ({
@@ -236,10 +312,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       submitExercise,
       updateSettings,
       resetAll,
+      account,
+      accounts,
+      syncAdapters,
+      registerAccount,
+      loginAccount,
+      logoutAccount,
       exportData,
       importData,
     }),
-    [state, completeOnboarding, setStageGrade, setNickname, toggleFavorite, recordStudy, markCompleted, setNote, submitExercise, updateSettings, resetAll, exportData, importData],
+    [state, completeOnboarding, setStageGrade, setNickname, toggleFavorite, recordStudy, markCompleted, setNote, submitExercise, updateSettings, resetAll, account, accounts, registerAccount, loginAccount, logoutAccount, exportData, importData],
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

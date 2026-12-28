@@ -4796,3 +4796,139 @@ video {
     max-height: 62vh;
   }
 }
+
+/* ============================================================
+   Account & sync panel
+   ============================================================ */
+.account-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+.account-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.account-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.account-info strong {
+  font-size: 14px;
+}
+.account-info span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.auth-tabs {
+  width: 100%;
+  max-width: 260px;
+  margin-bottom: 12px;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.auth-form input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  outline: none;
+}
+.auth-form input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(29, 92, 99, 0.12);
+}
+.auth-form .btn {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+.auth-hint {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.account-list {
+  margin-top: 8px;
+}
+.account-list ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.sync-status {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.sync-status-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.sync-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sync-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.sync-list strong {
+  font-size: 12.5px;
+  display: block;
+}
+.sync-list strong em {
+  font-style: normal;
+  font-size: 11px;
+  margin-left: 4px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.sync-list p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
