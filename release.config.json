@@ -1,0 +1,5 @@
+{
+  "repo": "f-engtang/xuehui",
+  "downloadBase": "",
+  "notes": "学汇 v1.0.0 首个公开版本：\n· 20 门学汇自制示例微课（60 节离线视频）\n· 新增 OpenStax 开放教材 8 本、659 节英文原版精读课时（CC BY-NC-SA 4.0 / CC BY 4.0），站内阅读、随堂练习与来源署名\n· 三端可用：Windows 安装包、Android APK、网页版\n· 应用内一键更新：下载后校验 SHA-256，Windows 静默安装，Android 拉起系统安装器\n· 代码 MIT；学汇自制内容与开放教材整理 CC BY-NC-SA 4.0"
+}

@@ -1,0 +1,34 @@
+appId: com.xuehui.learning
+productName: 学汇
+copyright: Copyright © 2026 FENGTANG
+directories:
+  output: release/windows
+  buildResources: build
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - "!node_modules/**/*"
+asar: true
+compression: normal
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: electron/icon.ico
+  artifactName: XueHui-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 学汇
+  installerIcon: electron/icon.ico
+  uninstallerIcon: electron/icon.ico
+  installerHeaderIcon: electron/icon.ico
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  artifactName: XueHui-Setup-${version}.${ext}
